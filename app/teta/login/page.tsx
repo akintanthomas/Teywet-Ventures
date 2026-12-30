@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import { Footer } from "@/components/layout/Footer";
+import { TetaNavigation } from "@/components/layout/teta-navigation";
+import { AuthForm } from "@/components/teta/auth-form";
+import { Card } from "@/components/ui/card";
+
+export const metadata: Metadata = {
+  title: "TETA Student Sign In",
+  description: "Student portal sign-in for Teywet Engineering & Technical Academy.",
+};
+
+export default function TetaLoginPage() {
+  return (
+    <>
+      <TetaNavigation />
+      <main className="bg-surface">
+        <section className="mx-auto max-w-6xl px-6 py-14 sm:px-10 lg:px-12 lg:py-20">
+          <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-authority text-amber-700">
+                TETA Student Portal
+              </p>
+              <h1 className="mt-4 font-heading text-3xl font-bold uppercase tracking-authority text-navy sm:text-4xl">
+                Welcome back.
+              </h1>
+              <p className="mt-5 leading-7 text-slate-600">
+                Sign-in access for TETA learners to course modules, workshop
+                schedules, assignments, and learning resources.
+              </p>
+              <p className="mt-5 text-xs leading-5 text-slate-500">
+                Portal access preview. Authentication and student records are
+                not connected in this build.
+              </p>
+            </div>
+            <Card className="rounded-md p-6 sm:p-9">
+              <h2 className="mb-6 font-heading text-xl font-bold uppercase tracking-wide text-navy">
+                Student sign in
+              </h2>
+              <AuthForm mode="login" />
+            </Card>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}
