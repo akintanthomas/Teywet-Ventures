@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
+import { DashboardUser } from "@/components/teta/dashboard-user";
 import {
   ADDRESS_SHORT,
   EMAIL,
@@ -50,9 +51,7 @@ export default function TetaDashboardPage() {
                 Progress Overview
               </h2>
             </div>
-            <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Student dashboard
-            </span>
+            <DashboardUser />
           </div>
 
           <div className="grid gap-5 lg:grid-cols-3">
