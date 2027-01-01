@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { TextInput } from "@/components/ui/form-field"; import { useRouter } from "next/navigation";
-import { supabaseBrowser } from "@/lib/supabaseBrowser";
+import { useRouter } from "next/navigation";
+import { createClient } from "@supabase/supabase-js";
+import { TextInput } from "@/components/ui/form-field";
 import {
   EMAIL,
   PHONE_DISPLAY,
@@ -14,48 +15,46 @@ import {
 type AuthMode = "login" | "register";
 
 export function AuthForm({ mode }: { mode: AuthMode }) {
-    const [notice, setNotice] = useState("");
-  const router = useRouter();
+  const [notice, setNotice] = useState("");
   const isRegister = mode === "register";
+    const router = useRouter();
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNotice("Please wait...");
-
     const formData = new FormData(event.currentTarget);
-    const email = String(formData.get("email") ?? "").trim();
+    const email = String(formData.get("email") ?? "");
     const password = String(formData.get("password") ?? "");
+    const supabase = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    );
 
     if (isRegister) {
-      const { data, error } = await supabaseBrowser.auth.signUp({
+     
+      const { error } = await supabase.auth.signUp({
         email,
         password,
+        options: {
+          data: {
+            full_name: String(formData.get("fullName") ?? ""),
+            phone: String(formData.get("phone") ?? ""),
+            course: String(formData.get("course") ?? ""),
+          },
+        },
       });
-
       if (error) {
         setNotice(error.message);
         return;
       }
-
-      if (data.session) {
-        router.push("/teta/dashboard");
-        router.refresh();
-      } else {
-        setNotice("Account created. Check your email to confirm, then sign in.");
-      }
+      setNotice("Account created. Check your email to confirm, then sign in.");
       return;
     }
 
-    const { error } = await supabaseBrowser.auth.signInWithPassword({
-      email,
-      password,
-    });
-
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {
       setNotice(error.message);
       return;
     }
-
     router.push("/teta/dashboard");
     router.refresh();
   }

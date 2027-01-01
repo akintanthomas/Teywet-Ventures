@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
+import { DashboardUser } from "@/components/teta/dashboard-user";
 import {
   ADDRESS_SHORT,
   EMAIL,
@@ -36,15 +37,7 @@ export default function TetaDashboardPage() {
       </section>
 
       <div className="mx-auto max-w-7xl px-6 py-8 sm:px-10 lg:px-12 lg:py-12">
-        <div
-          role="note"
-          className="mb-8 rounded border border-amber/40 bg-amber/10 p-4 text-sm leading-6 text-steel"
-        >
-          <strong className="text-navy">Demo dashboard:</strong> Progress,
-          workshop details, and announcements below are sample content. Student
-          accounts and saved records are not connected.
-        </div>
-
+      
         <section aria-labelledby="overview-heading">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -58,9 +51,7 @@ export default function TetaDashboardPage() {
                 Progress Overview
               </h2>
             </div>
-            <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Sample learner view
-            </span>
+            <DashboardUser />
           </div>
 
           <div className="grid gap-5 lg:grid-cols-3">
