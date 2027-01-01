@@ -30,11 +30,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
     );
 
     if (isRegister) {
-      const confirmPassword = String(formData.get("confirmPassword") ?? "");
-      if (password !== confirmPassword) {
-        setNotice("Passwords do not match.");
-        return;
-      }
+     
       const { error } = await supabase.auth.signUp({
         email,
         password,
