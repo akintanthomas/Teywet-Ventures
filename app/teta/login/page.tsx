@@ -28,8 +28,7 @@ export default function TetaLoginPage() {
                 schedules, assignments, and learning resources.
               </p>
               <p className="mt-5 text-xs leading-5 text-slate-500">
-                Portal access preview. Authentication and student records are
-                not connected in this build.
+                Use the email and password you registered with.
               </p>
             </div>
             <Card className="rounded-md p-6 sm:p-9">
