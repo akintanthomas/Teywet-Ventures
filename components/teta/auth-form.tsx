@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { TextInput } from "@/components/ui/form-field";
+import { TextInput } from "@/components/ui/form-field"; import { useRouter } from "next/navigation";
+import { supabaseBrowser } from "@/lib/supabaseBrowser";
 import {
   EMAIL,
   PHONE_DISPLAY,
@@ -13,16 +14,50 @@ import {
 type AuthMode = "login" | "register";
 
 export function AuthForm({ mode }: { mode: AuthMode }) {
-  const [notice, setNotice] = useState("");
+    const [notice, setNotice] = useState("");
+  const router = useRouter();
   const isRegister = mode === "register";
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNotice(
-      isRegister
-        ? "Student enrollment is not connected yet. Your details were not sent or stored; contact TETA to complete enrollment."
-        : "Portal sign-in is not connected yet. Your credentials were not sent or stored; contact TETA for access.",
-    );
+    setNotice("Please wait...");
+
+    const formData = new FormData(event.currentTarget);
+    const email = String(formData.get("email") ?? "").trim();
+    const password = String(formData.get("password") ?? "");
+
+    if (isRegister) {
+      const { data, error } = await supabaseBrowser.auth.signUp({
+        email,
+        password,
+      });
+
+      if (error) {
+        setNotice(error.message);
+        return;
+      }
+
+      if (data.session) {
+        router.push("/teta/dashboard");
+        router.refresh();
+      } else {
+        setNotice("Account created. Check your email to confirm, then sign in.");
+      }
+      return;
+    }
+
+    const { error } = await supabaseBrowser.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    if (error) {
+      setNotice(error.message);
+      return;
+    }
+
+    router.push("/teta/dashboard");
+    router.refresh();
   }
 
   return (
